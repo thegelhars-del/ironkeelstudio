@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USS Oregon | A submarine cribbage board by Iron Keel Studio</title>
+<meta name="description" content="Inside a 1:120 USS Oregon sits a three-track maple cribbage board. Lift the sail for the pegs and pull the bow away for the cards. See the working prototype.">
+<meta name="theme-color" content="#0a0f14">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+#oregon{--mint:#8bddca;--ivory:#f3e6ca;color:#becacf;line-height:1.65;font:17px/1.65 'Segoe UI',sans-serif}
+#oregon h1,#oregon h2{font-family:Georgia,serif;font-weight:400;line-height:1.05;color:var(--ivory);text-transform:none;letter-spacing:-.035em;margin:20px 0}
+#oregon h1{font-size:clamp(62px,7vw,120px)}
+#oregon h2{font-size:clamp(36px,4vw,70px)}
+#oregon p{color:inherit;max-width:52ch;font-size:inherit;line-height:inherit;margin:0 0 20px}
+#oregon .wrap{width:min(88%,1320px);margin:auto}
+#oregon .tag,#oregon figcaption,#oregon small{font:12px/1.6 Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+#oregon .intro{background:linear-gradient(90deg,#071117 2%,#071117ee 26%,transparent 56%),url(assets/oregon-profile-4k.webp) right 35% / 70% auto no-repeat,#071117;position:relative;display:flex;align-items:center;min-height:clamp(580px,49vw,850px);padding:120px 0 68px}
+#oregon .intro p{max-width:37%;font-size:clamp(17px,1.45vw,23px)}
+#oregon .intro h1 em{font-size:.55em;display:block;letter-spacing:-.02em;color:#d9b376;margin-top:10px}
+#oregon .actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:32px}
+#oregon a{color:var(--mint);text-decoration:none}
+#oregon a:hover{text-decoration:underline}
+#oregon .cta{background:var(--ivory);border-radius:4px;color:#10212a;padding:13px 21px;font-size:16px;font-weight:600}
+#oregon .cta:hover{background:var(--mint);text-decoration:none}
+#oregon .meta{border-block:1px solid #294049;background:#10202a}
+#oregon .meta .wrap{display:flex;justify-content:space-between;padding:24px 0;gap:18px;flex-wrap:wrap;color:var(--ivory)}
+#oregon .story{display:grid;grid-template-columns:1.45fr 1fr;gap:6%;align-items:center;padding:clamp(50px,7vw,110px) 0}
+#oregon figure{margin:0}
+#oregon img,#oregon video{width:100%;display:block;border-radius:6px}
+#oregon figcaption{margin-top:12px;letter-spacing:.06em;color:#9bafb6}
+#oregon .board img{aspect-ratio:2.55;object-fit:cover;object-position:50% 53%}
+#oregon .work img{aspect-ratio:1.33;object-fit:cover}
+#oregon .movie{background:#101d26;padding:76px 0;scroll-margin-top:74px}
+#oregon .movie .wrap{max-width:1120px}
+#oregon video{aspect-ratio:16/9;background:#061018;margin:32px auto 0;max-width:calc(135vh - 120px);scroll-margin-top:92px}
+#oregon button{font:inherit;color:#dce5e7;cursor:pointer;text-align:left;border:0;border-bottom:1px solid #38505e;background:transparent;padding:15px 0;flex:1}
+#oregon button:hover,#oregon button[aria-current=true]{color:var(--mint);border-color:var(--mint)}
+#oregon button small{margin-right:10px}
+#oregon .chapters{display:flex;gap:24px}
+#oregon .bottom{border-top:1px solid #30404a;text-align:center;padding:75px 18px 95px;background:#0d1920}
+#oregon .bottom p{margin:22px auto}
+#oregon .bottom .cta{display:inline-block;margin:4px auto 18px}
+@media(max-width:900px){
+#oregon .intro{background:linear-gradient(0deg,#071117 0%,transparent 60%),url(assets/oregon-profile-4k.webp) center top / 100% auto no-repeat,#071117;background-position:center 55px;padding:calc(48vw + 54px) 0 45px;min-height:0}
+#oregon .intro p{max-width:100%}
+#oregon .story{grid-template-columns:1fr;gap:24px}
+#oregon .meta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:15px}
+#oregon .chapters{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px;font-size:15px}
+#oregon button small{display:block}
+#oregon .board img{aspect-ratio:2.05}
+#oregon .movie{padding:48px 0}
+#oregon .actions{gap:15px;font-size:15px}
+}
+#oregon #photos{padding:clamp(36px,5vw,80px) 0 0;scroll-margin-top:74px}
+#photos .switches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px}
+#oregon #photos button{text-align:center;padding:12px 2px}
+#oregon #photos button[aria-pressed=true]{color:var(--mint);border-bottom:2px solid;background:#10232b}
+#photos .frame{display:block;overflow:hidden;border-radius:6px;aspect-ratio:3.5;cursor:zoom-in}
+#oregon #photos img{height:100%;object-fit:cover;object-position:50% 49%}
+#photos .photo-info{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:15px}
+#photos .photo-info a{white-space:nowrap}
+#photos .frame.bow-shot{width:71.43%;aspect-ratio:2.5;margin:auto}
+@media(max-width:680px){
+#photos .frame.bow-shot{width:100%;aspect-ratio:2.4}
+#photos .switches{grid-template-columns:1fr 1fr;font-size:14px;gap:4px 10px}
+#photos .frame{aspect-ratio:2.4}
+#photos .photo-info{display:grid;gap:6px;font-size:14px}
+}
+#oregon #explore{margin-bottom:60px;padding:clamp(36px,5vw,80px) 0 0;scroll-margin-top:75px}
+#explore .o-stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 37%,#213a46,#09131c 78%);border:1px solid #304957;border-radius:7px;display:flex;flex-direction:column}
+#explore .o-scene{height:clamp(340px,38vw,600px);min-height:0;cursor:grab;touch-action:none;flex:auto}
+#explore .o-scene:active{cursor:grabbing}
+#explore canvas{display:block;width:100%;height:100%}
+#explore .o-tools{display:flex;position:absolute;top:13px;right:13px;gap:6px}
+#oregon #explore button{flex:none;border:1px solid #47606a;border-radius:4px;background:#0b1922bb;color:#e6eceb;padding:8px 15px;min-height:40px;font:500 15px/1.25 'Segoe UI',sans-serif;text-align:center}
+#oregon #explore .o-tools button{padding:5px 11px;min-width:40px}
+#oregon #explore .o-tools button:not([data-tool=reset]){font-size:21px}
+#oregon #explore button:hover,#oregon #explore button[aria-pressed=true]{color:var(--mint);border-color:#65ad9f;background:#143039}
+#explore .o-controls{background:#0b1822db;border-top:1px solid #324853;padding:18px 4% 20px}
+#explore .o-track,#explore .o-parts{display:flex;justify-content:center;align-items:center;gap:10px}
+#explore .o-track input{width:50%;min-width:0;flex:auto;accent-color:#89ddc9;cursor:pointer;min-height:32px}
+#explore .o-parts{flex-wrap:wrap;margin-top:15px}
+#oregon #explore .o-parts button:before{content:'';display:inline-block;border:1px solid currentColor;border-radius:50%;width:6px;height:6px;margin:0 9px 2px 0}
+#oregon #explore .o-parts button[aria-pressed=true]:before{background:var(--mint)}
+#explore .o-loading{position:absolute;top:36%;width:100%;text-align:center;pointer-events:none}
+#explore .o-hint{font-size:14px;color:#aabec6;margin-top:10px}
+#explore .o-stage:fullscreen{width:100vw;height:100vh;border:0}
+@media(max-width:700px){#explore .o-scene{height:285px}#oregon #explore button{font-size:13px;padding:8px 10px}#explore .o-parts{gap:6px}#explore .o-controls{padding:12px 8px}#explore .o-track{gap:5px}}
+@media(max-height:520px){#explore .o-stage:fullscreen .o-controls{padding:5px}#explore .o-stage:fullscreen .o-parts{margin-top:4px}}
+</style></head><body><nav class="nav" aria-label="Primary">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand" aria-label="Iron Keel Studio home">
+      <img src="assets/logo.png" alt="Iron Keel Studio">
+      <span class="nav__brand-text">Iron Keel</span>
+    </a>
+    <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <ul class="nav__links">
+      <li><a href="index.html" class="nav__link">Home</a></li>
+      <li><a href="fleet.html" class="nav__link">The Fleet</a></li>
+      <li><a href="keel-core.html" class="nav__link">Keel Core</a></li>
+      <li><a href="mount-generator/" class="nav__link">Mount Generator</a></li>
+      <li><a href="build-log.html" class="nav__link">Build Log</a></li>
+      <li><a href="faq.html" class="nav__link">FAQ</a></li>
+      <li><a href="about.html" class="nav__link">About</a></li>
+      <li><a href="contact.html" class="nav__link">Contact</a></li>
+      <li class="nav__cta"><a href="contact.html" class="btn btn--small">Notify Me</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="oregon">
+<section class="intro"><div class="wrap">
+<div class="tag">SSN-793 &nbsp; / &nbsp; Working prototype</div>
+<h1>USS Oregon<em>Cribbage Edition</em></h1>
+<p>A submarine on the shelf. A game of cribbage under the hatch.</p>
+<div class="actions"><a class="cta" id="watch" href="#film">▶ &nbsp; Watch the demo · 31.5s</a><a href="#interest">Ask about a build →</a><a href="#photos">Photos ↓</a><a href="#explore">Explore in 3D ↓</a></div>
+</div></section>
+<div class="meta"><div class="wrap"><span>1:120 scale</span><span>2–3 players</span><span>Engraved maple</span><span>Cards &amp; pegs aboard</span></div></div>
+<section id="photos" class="wrap" aria-labelledby="photo-title">
+<div class="tag">USS Oregon · Photo gallery</div>
+<h2 id="photo-title">From shelf to card table.</h2>
+<div class="switches" role="group" aria-label="Select a view"><button type="button" data-photo="assets/oregon-photo-display.jpg" data-pos="49" data-caption="USS Oregon on its display stand with the maple board tucked beneath the hatch." aria-pressed="true">On display</button>
+<button type="button" data-photo="assets/oregon-photo-open.jpg" data-pos="54" data-caption="The maple board has three tracks and a Sasquatch between the fir trees." aria-pressed="false">Hatch open</button>
+<button type="button" data-photo="assets/oregon-photo-pieces.jpg" data-pos="51" data-caption="The bow holds the cards, the sail holds the pegs, and the hatch covers the board." aria-pressed="false">Removable parts</button>
+<button type="button" data-photo="assets/oregon-photo-bow.jpg" data-pos="72" data-caption="A view over the bow toward the sail with the hatch closed." aria-pressed="false">Bow view</button>
+</div>
+<a class="frame" href="assets/oregon-photo-display.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/oregon-photo-display.jpg" alt="USS Oregon on its display stand with the maple board tucked beneath the hatch."></a>
+<div class="photo-info"><span aria-live="polite">USS Oregon on its display stand with the maple board tucked beneath the hatch.</span><a target="_blank" rel="noopener" href="assets/oregon-photo-display.jpg">Full size ↗</a></div>
+</section>
+<script>
+(() => {
+ const gallery=document.getElementById('photos'), photo=gallery.querySelector('img');
+ const choices=[...gallery.querySelectorAll('button')];
+ choices.forEach((button,i)=>{
+   button.onclick=()=>{
+     const {photo:url,pos,caption}=button.dataset;
+     choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+     gallery.querySelectorAll('a').forEach(a=>a.href=url);
+     photo.style.objectPosition='50% '+pos+'%';
+     photo.parentNode.classList.toggle('bow-shot',i===3);photo.src=url;
+     photo.alt=caption;
+     gallery.querySelector('.photo-info span').textContent=caption;
+   };
+   button.onkeydown=e=>{
+     if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+     e.preventDefault();
+     const next=choices[(i+(e.key==='ArrowRight'?1:-1)+choices.length)%choices.length];
+     next.focus();next.click();
+   };
+ });
+})();
+</script>
+<section class="wrap story">
+<figure class="board"><a href="assets/oregon-board.jpg" aria-label="Open full workshop photograph"><img src="assets/oregon-board.jpg" alt="Engraved maple board fitted into the dark hull, with three scoring tracks around USS Oregon, Sasquatch and SSN-793"></a><figcaption>On the bench &nbsp; / &nbsp; The actual maple insert ↗</figcaption></figure>
+<div><div class="tag">The first hand</div><h2>Deal me in.</h2><p>Lift the long magnetic hatch behind the sail. Three tracks run down the maple, round the stern and head back toward the bow. The last hole sits in the center of a compass.</p><p>Look between the firs at the halfway mark. That's Oregon's own Sasquatch.</p></div>
+</section>
+<section id="explore" class="wrap" aria-labelledby="exploreTitle">
+<div class="tag">USS Oregon &nbsp; / &nbsp; Interactive 3D model</div>
+<h2 id="exploreTitle">Exploded view</h2>
+<div class="o-stage">
+<div class="o-scene" tabindex="0" role="group" aria-label="3D model of the USS Oregon cribbage board. Drag to rotate. Use the controls below to separate parts."></div>
+<div class="o-loading" role="status">Loading the model…</div>
+<div class="o-tools"><button data-tool="minus" aria-label="Zoom out">−</button><button data-tool="plus" aria-label="Zoom in">+</button><button data-tool="reset">Reset view</button><button data-tool="full" aria-label="Toggle fullscreen">⛶</button></div>
+<div class="o-controls">
+<div class="o-track"><button data-mode="0">Assemble</button><input aria-label="Part separation" type="range" min="0" max="100" value="100"><button data-mode="1">Explode</button></div>
+<div class="o-parts" role="group" aria-label="Move individual parts"><button data-part="nose">Nose</button><button data-part="planes">Bow planes</button><button data-part="sail">Sail</button><button data-part="hatch">Hatch</button><button data-part="rudders">Rudders</button></div>
+</div></div>
+<div class="o-hint">Drag to rotate · Scroll or pinch to zoom · Select a part to move it in or out</div>
+</section>
+<script defer src="assets/oregon-viewer.js"></script>
+<section class="movie" id="film"><div class="wrap"><div class="tag">Workshop photos &amp; animation &nbsp; / &nbsp; 4K · 31.5 seconds</div><h2>Under the hatch</h2>
+<p>Lift the sail for the pegs, slide off the bow for the cards, then lift the long hatch to reveal the maple board. The final photograph shows the engraved board in the finished model.</p>
+<video controls playsinline preload="metadata" poster="assets/iron-keel-poster.jpg" aria-label="Photos of USS Oregon and an animated demonstration of the removable sail, planes, bow and hatch" src="assets/oregon-web-4k.mp4"> <a href="assets/oregon-web-4k.mp4">Open the video</a></video>
+<div class="chapters"><button data-at="3.567"><small>00:04</small>Lift the sail</button><button data-at="7.134"><small>00:07</small>Remove the planes</button><button data-at="12.1"><small>00:12</small>Slide off the bow</button><button data-at="17.1"><small>00:17</small>Reveal the board</button></div>
+</div></section>
+<section class="wrap story">
+<figure class="work"><a href="assets/oregon-original-maple.png"><img loading="lazy" src="assets/oregon-original-maple.png" alt="The full Oregon cribbage prototype on its gray truss stand with the hatch removed"></a><figcaption>USS Oregon &nbsp; / &nbsp; Background replaced · <a href="assets/oregon-workbench.jpg">Original photo ↗</a></figcaption></figure>
+<div><div class="tag">From Pedro's bench</div><h2>Made to display. Built to play.</h2><p>Taking the first prototype to the shipyard taught me how hard it was to carry a model with delicate pieces sticking out. That's why the sail and planes on this one lift away.</p><p>I 3D print and assemble the hull, then carve the maple on my CNC. You’ll see the grain of the wood, fine print lines and seams where the sections meet. It's a working game meant to come off the stand.</p><a href="build-log.html">Read the build log →</a></div>
+</section>
+<section id="interest" class="bottom"><div class="tag">Iron Keel Studio &nbsp; / &nbsp; Prototype preview</div>
+<h2>Which boat did you serve on?</h2>
+<p>Tell me the boat, hull number and who it's for. I’ll let you know what’s possible and share pricing and timing when they’re ready.</p>
+<a class="cta" href="mailto:pedro@ironkeelstudio.com?subject=USS%20Oregon%20cribbage%20inquiry&amp;body=Boat%20and%20hull%20number%3A%20%0AOccasion%3A%20%0AIdeal%20date%3A%20">Email Pedro about a build ↗</a><br>
+<a href="mailto:pedro@ironkeelstudio.com">pedro@ironkeelstudio.com</a>
+</section></main>
+<script>
+const clip=document.querySelector('#film video'),chapters=document.querySelectorAll('[data-at]')
+function playClip(t){clip.currentTime=t;clip.play().catch(()=>clip.controls=true)}
+document.querySelector('#watch').onclick=e=>{e.preventDefault();clip.scrollIntoView({block:'start'});playClip(0)}
+chapters.forEach(b=>b.onclick=()=>{clip.scrollIntoView({block:"center"});playClip(Number(b.dataset.at))})
+clip.ontimeupdate=()=>chapters.forEach((b,i)=>b.setAttribute('aria-current',String(clip.currentTime>=+b.dataset.at&&clip.currentTime<(Number(chapters[i+1]?.dataset.at)||clip.duration))))
+</script><footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <a href="index.html" class="footer__brand">
+        <img src="assets/logo.png" alt="Iron Keel Studio">
+        <span class="footer__brand-text">Iron Keel Studio</span>
+      </a>
+      <p class="footer__copy">&copy; 2026 Iron Keel Studio</p>
+      <div class="footer__links">
+        <a href="mailto:pedro@ironkeelstudio.com">Email</a>
+        <a href="https://www.reddit.com/r/Military3DPrinting/" target="_blank" rel="noopener">Subreddit</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

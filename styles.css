@@ -1133,3 +1133,17 @@ p:last-child { margin-bottom: 0; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Oregon workshop feature */
+.oregon {scroll-margin-top:76px;padding:clamp(36px,5vw,74px) 0;background:var(--steel);border-bottom:1px solid var(--steel-border)}
+.oregon-heading,.oregon figcaption {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.oregon-heading {align-items:flex-end;margin-bottom:24px}
+.oregon-heading h2 {margin:0}
+.oregon-heading h2 span {display:inline-block;color:var(--sonar-bright);font:500 .55em var(--font-mono);letter-spacing:.08em}
+.oregon-heading p {margin:0;font-size:1.15rem}
+.oregon-photo {display:block;aspect-ratio:3.2;overflow:hidden;background:var(--steel-raised)}
+.oregon-photo img {width:100%;height:100%;object-fit:cover;object-position:50% 43%}
+.oregon-teaser {margin:0 auto 24px}
+.oregon figcaption {margin:12px 0 32px;color:var(--cream-muted);font: .8rem/1.6 var(--font-mono)}
+.oregon-story {display:grid;grid-template-columns:1.1fr 1fr;gap:6%;border-top:1px solid var(--steel-border);padding-top:32px}
+@media(max-width:760px){.oregon-story{grid-template-columns:1fr;gap:30px}.oregon-photo{aspect-ratio:2.25}.oregon-heading h2 span{display:block;margin-top:10px}.oregon .eyebrow{font-size:.68rem;letter-spacing:.16em}}
