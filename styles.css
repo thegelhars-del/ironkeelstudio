@@ -315,7 +315,15 @@ p:last-child { margin-bottom: 0; }
 }
 .nav__toggle svg { width: 28px; height: 28px; }
 
-@media (max-width: 860px) {
+@media (min-width: 1141px) {
+  .nav__inner { gap: 18px; }
+  .nav__links { gap: 15px; white-space: nowrap; }
+  .nav__link { letter-spacing: .06em; font-size: .76rem; }
+  .nav__cta { margin-left: 0; }
+}
+@media (max-width: 1140px) {
+  .nav__links.open { max-height: calc(100dvh - 80px); overflow-y: auto; }
+  .nav__links .nav__link { display: block; padding: 11px 8px; }
   .nav__links {
     display: none;
     position: absolute;
